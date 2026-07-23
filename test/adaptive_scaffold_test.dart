@@ -11,9 +11,9 @@ Future<void> _pumpAt(WidgetTester tester, Size size, Widget child) async {
 }
 
 const _destinations = [
-  ReflowDestination(icon: Icons.home, label: 'Home'),
-  ReflowDestination(icon: Icons.search, label: 'Search'),
-  ReflowDestination(icon: Icons.person, label: 'Profile'),
+  ReflowDestination(icon: Icon(Icons.home), label: 'Home'),
+  ReflowDestination(icon: Icon(Icons.search), label: 'Search'),
+  ReflowDestination(icon: Icon(Icons.person), label: 'Profile'),
 ];
 
 Widget _scaffold() => ReflowAdaptiveScaffold(
@@ -73,12 +73,12 @@ void main() {
         title: 'MAIN',
         items: [
           ReflowNavItem.branch(
-              icon: Icons.home,
+              icon: Icon(Icons.home),
               label: 'Home',
               branchIndex: 0,
               showInBottomBar: true),
           ReflowNavItem.branch(
-              icon: Icons.event,
+              icon: Icon(Icons.event),
               label: 'Schedule',
               branchIndex: 1,
               showInBottomBar: true),
@@ -98,7 +98,7 @@ void main() {
               title: 'SUPPORT',
               items: [
                 ReflowNavItem.link(
-                  icon: Icons.settings,
+                  icon: Icon(Icons.settings),
                   label: 'Settings',
                   onTap: onLink ?? () {},
                 ),

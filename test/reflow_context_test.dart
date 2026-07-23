@@ -212,8 +212,8 @@ void main() {
   group('ReflowAdaptiveScaffold secondaryBody', () {
     Widget scaffold({double bodyRatio = 0.5}) => ReflowAdaptiveScaffold(
           destinations: const [
-            ReflowDestination(icon: Icons.home, label: 'Home'),
-            ReflowDestination(icon: Icons.search, label: 'Search'),
+            ReflowDestination(icon: Icon(Icons.home), label: 'Home'),
+            ReflowDestination(icon: Icon(Icons.search), label: 'Search'),
           ],
           currentIndex: 0,
           onDestinationSelected: (_) {},
@@ -267,9 +267,9 @@ void main() {
           sections: const [
             ReflowNavSection(items: [
               ReflowNavItem.branch(
-                  icon: Icons.home, label: 'Home', branchIndex: 0),
+                  icon: Icon(Icons.home), label: 'Home', branchIndex: 0),
               ReflowNavItem.branch(
-                  icon: Icons.search, label: 'Search', branchIndex: 1),
+                  icon: Icon(Icons.search), label: 'Search', branchIndex: 1),
             ]),
           ],
           currentIndex: 0,
@@ -290,9 +290,9 @@ void main() {
           sections: [
             ReflowNavSection(items: [
               const ReflowNavItem.branch(
-                  icon: Icons.home, label: 'Home', branchIndex: 0),
+                  icon: Icon(Icons.home), label: 'Home', branchIndex: 0),
               ReflowNavItem.link(
-                  icon: Icons.info, label: 'About', onTap: () {}),
+                  icon: Icon(Icons.info), label: 'About', onTap: () {}),
             ]),
           ],
           currentIndex: 0,

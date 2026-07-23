@@ -11,14 +11,17 @@ class ReflowDestination {
     this.selectedIcon,
   });
 
-  /// Icon shown in the navigation item.
-  final IconData icon;
+  /// Icon widget shown in the navigation item. A [Widget] (not [IconData]) so
+  /// callers can supply badged icons, avatars or animated icons — matching
+  /// Flutter's own `NavigationDestination`. The bottom bar and rail theme
+  /// `Icon` children automatically; the sidebar applies an [IconTheme].
+  final Widget icon;
 
   /// Label shown in the navigation item.
   final String label;
 
-  /// Icon shown when this destination is selected. Falls back to [icon].
-  final IconData? selectedIcon;
+  /// Icon widget shown when this destination is selected. Falls back to [icon].
+  final Widget? selectedIcon;
 }
 
 /// A single item inside a [ReflowNavSection].
@@ -49,11 +52,12 @@ class ReflowNavItem {
   })  : branchIndex = null,
         showInBottomBar = false;
 
-  /// Icon shown in the navigation item.
-  final IconData icon;
+  /// Icon widget shown in the navigation item (a [Widget], not [IconData] —
+  /// supply a badged icon, avatar, etc.).
+  final Widget icon;
 
-  /// Icon shown when this item is selected. Falls back to [icon].
-  final IconData? selectedIcon;
+  /// Icon widget shown when this item is selected. Falls back to [icon].
+  final Widget? selectedIcon;
 
   /// Label shown in the navigation item.
   final String label;
@@ -392,8 +396,8 @@ class ReflowAdaptiveScaffold extends StatelessWidget {
       destinations: items
           .map(
             (d) => NavigationDestination(
-              icon: Icon(d.icon),
-              selectedIcon: Icon(d.selectedIcon ?? d.icon),
+              icon: d.icon,
+              selectedIcon: d.selectedIcon ?? d.icon,
               label: d.label,
             ),
           )
@@ -423,8 +427,8 @@ class ReflowAdaptiveScaffold extends StatelessWidget {
             destinations: items
                 .map(
                   (d) => NavigationRailDestination(
-                    icon: Icon(d.icon),
-                    selectedIcon: Icon(d.selectedIcon ?? d.icon),
+                    icon: d.icon,
+                    selectedIcon: d.selectedIcon ?? d.icon,
                     label: Text(d.label),
                   ),
                 )
@@ -584,10 +588,12 @@ class _SidebarTile extends StatelessWidget {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(ReflowSpacing.sm),
           ),
-          leading: Icon(
-            selected ? (item.selectedIcon ?? item.icon) : item.icon,
-            color: foreground,
-            size: ReflowScaffoldMetrics.sidebarIconSize,
+          leading: IconTheme.merge(
+            data: IconThemeData(
+              color: foreground,
+              size: ReflowScaffoldMetrics.sidebarIconSize,
+            ),
+            child: selected ? (item.selectedIcon ?? item.icon) : item.icon,
           ),
           title: Text(
             item.label,

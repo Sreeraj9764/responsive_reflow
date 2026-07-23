@@ -83,19 +83,19 @@ class _HomePageState extends State<HomePage> {
           title: 'MAIN',
           items: [
             ReflowNavItem.branch(
-              icon: Icons.dashboard_outlined,
+              icon: Icon(Icons.dashboard_outlined),
               label: 'Dashboard',
               branchIndex: 0,
               showInBottomBar: true,
             ),
             ReflowNavItem.branch(
-              icon: Icons.inbox_outlined,
+              icon: Icon(Icons.inbox_outlined),
               label: 'Inbox',
               branchIndex: 1,
               showInBottomBar: true,
             ),
             ReflowNavItem.branch(
-              icon: Icons.settings_outlined,
+              icon: Icon(Icons.settings_outlined),
               label: 'Settings',
               branchIndex: 2,
               showInBottomBar: true,
@@ -106,7 +106,7 @@ class _HomePageState extends State<HomePage> {
           title: 'MORE',
           items: [
             ReflowNavItem.link(
-              icon: Icons.info_outline,
+              icon: Icon(Icons.info_outline),
               label: 'About',
               onTap: () => showAboutDialog(
                 context: context,
