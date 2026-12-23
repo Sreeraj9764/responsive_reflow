@@ -19,9 +19,19 @@ slider from 320 to 1680 logical pixels. The preview lays out the
   list and detail pane sit on opposite sides of a simulated 16 px hinge.
 - Use the slider to try a custom width without the hinge.
 
-To build a static site for GitHub Pages under `/responsive_reflow/`, run
-`flutter build web --release -t lib/playground.dart --base-href /responsive_reflow/`
-from `example/`. The deployable files are in `build/web/`.
+### GitHub Pages
+
+Select **Settings → Pages → Build and deployment → Source → GitHub Actions**
+in the repository. The [playground workflow](../.github/workflows/playground.yml)
+tests and deploys the example when the app, package or workflow changes on
+`main`. To redeploy, run **Deploy Reflow playground** from Actions on `main`.
+
+To reproduce the build locally, run this from `example/` and serve the
+contents of `build/web/` under `/responsive_reflow/`:
+
+```sh
+flutter build web --release --no-web-resources-cdn -t lib/playground.dart --base-href /responsive_reflow/
+```
 
 ## Example apps
 

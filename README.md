@@ -27,6 +27,11 @@ router, and needs no runtime dependencies beyond Flutter.
 flutter pub add responsive_reflow
 ```
 
+Reflow 2.x uses the Material widgets bundled with Flutter to support Flutter
+3.27 and later. If your app uses the standalone `material_ui` package, check
+[Flutter's compatibility guidance](https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui#compatibility-bridge)
+before mixing the two widget libraries.
+
 Paste this responsive grid layout into `lib/main.dart` and resize the window.
 The grid switches from one column to two at 600 logical pixels and to three at 840.
 

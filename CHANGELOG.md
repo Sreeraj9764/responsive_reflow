@@ -1,3 +1,12 @@
+## 2.0.1
+
+- Added an interactive Flutter web playground with phone, tablet, foldable
+  and desktop previews, plus a custom width slider.
+- Updated the package description, topics and screenshots, and added a
+  responsive grid quick start and a `flutter_adaptive_scaffold` migration guide.
+- Corrected the navigation examples to use widget icons introduced in 2.0.0.
+  The public API and minimum Flutter version are unchanged.
+
 ## 2.0.0
 
 > Note: This release has breaking changes.
