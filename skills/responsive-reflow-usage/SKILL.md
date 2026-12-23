@@ -67,8 +67,8 @@ App shell for go_router `StatefulNavigationShell`:
 ```dart
 ReflowAdaptiveScaffold(
   destinations: const [
-    ReflowDestination(icon: Icons.home, label: 'Home'),
-    ReflowDestination(icon: Icons.settings, label: 'Settings'),
+    ReflowDestination(icon: Icon(Icons.home), label: 'Home'),
+    ReflowDestination(icon: Icon(Icons.settings), label: 'Settings'),
   ],
   currentIndex: navigationShell.currentIndex,
   onDestinationSelected: navigationShell.goBranch,

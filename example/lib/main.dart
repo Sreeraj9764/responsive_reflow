@@ -12,13 +12,16 @@ import 'shared/pages.dart';
 void main() => runApp(const ExampleApp());
 
 class ExampleApp extends StatelessWidget {
-  const ExampleApp({super.key});
+  const ExampleApp({super.key, this.animateTransitions = true});
+
+  final bool animateTransitions;
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'responsive_reflow example',
-      theme: ThemeData(useMaterial3: true),
+      title: 'Reflow example',
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(colorSchemeSeed: const Color(0xFF006C67)),
       // Install once, above the Navigator: tune hit-target density to the
       // pointer the user is ACTUALLY using (e.g. a mouse plugged into a
       // tablet), not the device type.
@@ -30,7 +33,7 @@ class ExampleApp extends StatelessWidget {
           child: child!,
         ),
       ),
-      home: const HomePage(),
+      home: HomePage(animateTransitions: animateTransitions),
     );
   }
 }
@@ -48,7 +51,9 @@ class ExampleApp extends StatelessWidget {
 ///
 /// Run on desktop and resize the window through all breakpoints.
 class HomePage extends StatefulWidget {
-  const HomePage({super.key});
+  const HomePage({super.key, this.animateTransitions = true});
+
+  final bool animateTransitions;
 
   @override
   State<HomePage> createState() => _HomePageState();
@@ -78,6 +83,8 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     return ReflowAdaptiveScaffold.sectioned(
+      mediumNavStyle: ReflowMediumNavStyle.rail,
+      animateTransitions: widget.animateTransitions,
       sections: [
         const ReflowNavSection(
           title: 'MAIN',
@@ -106,7 +113,7 @@ class _HomePageState extends State<HomePage> {
           title: 'MORE',
           items: [
             ReflowNavItem.link(
-              icon: Icon(Icons.info_outline),
+              icon: const Icon(Icons.info_outline),
               label: 'About',
               onTap: () => showAboutDialog(
                 context: context,

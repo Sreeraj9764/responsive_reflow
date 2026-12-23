@@ -1,4 +1,29 @@
-# responsive_reflow examples
+# Reflow examples
+
+## Playground
+
+From the repository root, run:
+
+```sh
+cd example
+flutter pub get
+flutter run -d chrome -t lib/playground.dart
+```
+
+Choose **Phone**, **Tablet**, **Foldable** or **Desktop**, or drag the width
+slider from 320 to 1680 logical pixels. The preview lays out the
+[basic app](lib/main.dart) at that width, then fits it into the browser.
+
+- On **Dashboard**, watch the grid change from one to two to three columns.
+- Select **Inbox**, switch to **Foldable**, then choose a conversation. The
+  list and detail pane sit on opposite sides of a simulated 16 px hinge.
+- Use the slider to try a custom width without the hinge.
+
+To build a static site for GitHub Pages under `/responsive_reflow/`, run
+`flutter build web --release -t lib/playground.dart --base-href /responsive_reflow/`
+from `example/`. The deployable files are in `build/web/`.
+
+## Example apps
 
 Three runnable apps that share the same pages ([lib/shared/](lib/shared/)) but
 wire them up differently — proof that reflow layouts are router-agnostic.

@@ -1,7 +1,8 @@
-///  Responsive & Adaptive Layout Utilities
+/// Responsive and adaptive Flutter layouts with Material 3 breakpoints.
 ///
-/// Provides breakpoints, spacing tokens, responsive builders,
-/// adaptive navigation scaffold, and layout helpers.
+/// Use [ReflowAdaptiveScaffold] for adaptive navigation and split views,
+/// [ReflowResponsiveGrid] for responsive grids, and [ReflowResponsiveBuilder]
+/// to choose a layout based on the current window width.
 library;
 
 export 'src/breakpoints.dart';

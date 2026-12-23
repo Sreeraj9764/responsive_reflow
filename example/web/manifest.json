@@ -1,12 +1,12 @@
 {
-    "name": "responsive_reflow_example",
-    "short_name": "responsive_reflow_example",
+    "name": "Reflow for Flutter",
+    "short_name": "Reflow",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
-    "orientation": "portrait-primary",
+    "description": "Explore responsive Flutter grids, adaptive navigation and split views with Reflow.",
+    "orientation": "any",
     "prefer_related_applications": false,
     "icons": [
         {
