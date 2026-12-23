@@ -1,7 +1,8 @@
 name: responsive_reflow
 description: >-
-  Responsive Flutter layouts with Material 3 breakpoints, an adaptive scaffold,
-  responsive grids, split views, and foldable support.
+  Responsive layout widgets for Flutter: Material 3 breakpoints,
+  responsive grid, adaptive scaffold with bottom navigation,
+  rail or sidebar, and foldable split views.
 version: 2.0.0
 homepage: https://github.com/Sreeraj9764/responsive_reflow
 repository: https://github.com/Sreeraj9764/responsive_reflow
@@ -11,7 +12,7 @@ topics:
   - adaptive
   - layout
   - breakpoints
-  - material3
+  - scaffold
 screenshots:
   - description: Reflow dashboard switching between bottom navigation, a rail, and a sidebar as the grid gains columns.
     path: screenshots/reflow.gif
