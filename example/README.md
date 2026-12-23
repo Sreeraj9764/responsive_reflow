@@ -2,7 +2,8 @@
 
 ## Playground
 
-From the repository root, run:
+[Open the live playground](https://sreeraj9764.github.io/responsive_reflow/)
+or run it locally from the repository root:
 
 ```sh
 cd example
