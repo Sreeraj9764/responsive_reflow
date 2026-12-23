@@ -136,8 +136,8 @@ abstract final class ReflowScaffoldMetrics {
 /// ```dart
 /// ReflowAdaptiveScaffold(
 ///   destinations: [
-///     ReflowDestination(icon: Icons.home, label: 'Home'),
-///     ReflowDestination(icon: Icons.calendar_month, label: 'Schedule'),
+///     ReflowDestination(icon: Icon(Icons.home), label: 'Home'),
+///     ReflowDestination(icon: Icon(Icons.calendar_month), label: 'Schedule'),
 ///   ],
 ///   currentIndex: navigationShell.currentIndex,
 ///   onDestinationSelected: (i) => navigationShell.goBranch(i),

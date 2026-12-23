@@ -1,18 +1,62 @@
-# responsive_reflow
+# Reflow for Flutter
 
-Responsive & adaptive layout utilities for Flutter.
+**Responsive layouts and adaptive navigation for Flutter.**
 
 [![Pub Version](https://img.shields.io/pub/v/responsive_reflow.svg)](https://pub.dev/packages/responsive_reflow)
 [![Pub Points](https://img.shields.io/pub/points/responsive_reflow)](https://pub.dev/packages/responsive_reflow/score)
 [![GitHub License](https://img.shields.io/github/license/Sreeraj9764/responsive_reflow)](https://github.com/Sreeraj9764/responsive_reflow/blob/main/LICENSE)
 [![GitHub Repo](https://img.shields.io/badge/GitHub-Sreeraj9764/responsive__reflow-blue?logo=github)](https://github.com/Sreeraj9764/responsive_reflow)
-[![melos](https://img.shields.io/badge/maintained%20with-melos-f700ff.svg)](https://github.com/invertase/melos)
 
-Provides Material 3 window size-class breakpoints, spacing tokens, responsive
-builders, an adaptive navigation scaffold, input-density helpers, foldable
-awareness, and safe-area utilities — all built on official Flutter guidance.
-It **reflows** layouts by available width; it never pixel-scales like
-`flutter_screenutil` or `responsive_framework`'s `AutoScale`.
+Build a responsive UI for phones, tablets, desktop and web without scaling pixels.
+As the window widens, `responsive_reflow` switches from a bottom navigation bar
+to a navigation rail or sidebar, adds grid columns, and shows list and detail
+panes side by side. It uses Material 3 breakpoints by default, works with any
+router, and needs no runtime dependencies beyond Flutter.
+
+![The same Flutter dashboard at phone, tablet and desktop widths, with one, two and three columns](screenshots/reflow.gif)
+
+**[Run the playground](example/README.md#playground)** ·
+[Migrate from flutter_adaptive_scaffold](#migrating-from-flutter_adaptive_scaffold) ·
+[go_router example](example/lib/go_router_app/main.dart) ·
+[auto_route example](example/lib/auto_route_app/main.dart) ·
+[API reference](https://pub.dev/documentation/responsive_reflow/latest/responsive_reflow/)
+
+## Quick start
+
+```sh
+flutter pub add responsive_reflow
+```
+
+Reflow 2.x uses the Material widgets bundled with Flutter to support Flutter
+3.27 and later. If your app uses the standalone `material_ui` package, check
+[Flutter's compatibility guidance](https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui#compatibility-bridge)
+before mixing the two widget libraries.
+
+Paste this responsive grid layout into `lib/main.dart` and resize the window.
+The grid switches from one column to two at 600 logical pixels and to three at 840.
+
+```dart
+import 'package:flutter/material.dart';
+import 'package:responsive_reflow/responsive_reflow.dart';
+
+void main() => runApp(MaterialApp(
+  home: Scaffold(
+    body: SafeArea(
+      child: ReflowResponsiveGrid.builder(
+        padding: const EdgeInsets.all(16),
+        columns: const ReflowResponsiveValue(compact: 1, medium: 2, expanded: 3),
+        childAspectRatio: 2,
+        itemCount: 12,
+        itemBuilder: (_, i) => Card(child: Center(child: Text('Item ${i + 1}'))),
+      ),
+    ),
+  ),
+));
+```
+
+For adaptive navigation, start with the [adaptive scaffold](#adaptive-scaffold).
+For a component inside a dialog or split view, use
+`ReflowConstraintResponsiveBuilder` to respond to its parent rather than the window.
 
 ## Contents
 
@@ -28,6 +72,7 @@ It **reflows** layouts by available width; it never pixel-scales like
   - [Multiple shells (auth vs app)](#multiple-shells-auth-vs-app)
   - [Other routers](#other-routers)
   - [Smaller building blocks](#smaller-building-blocks)
+- [Migrating from flutter_adaptive_scaffold](#migrating-from-flutter_adaptive_scaffold)
 - [Migrating from flutter_screenutil](#migrating-from-flutter_screenutil)
 - [Best practices](#best-practices)
 
@@ -36,9 +81,10 @@ It **reflows** layouts by available width; it never pixel-scales like
 - **Width drives layout, never device type.** Decisions branch on the window
   width (and capabilities), so the same screen adapts on phones, foldables,
   tablets, desktop, and split-screen.
-- **No `flutter_screenutil` (`.w`/`.h`)** and **no `AutoScale`.** Scaling fakes
-  responsiveness and breaks text scaling/accessibility. Use real constraints,
-  `Flexible`/`Expanded`, `Wrap`, and `LayoutBuilder`.
+- **Change the layout, not the scale.** If you use `flutter_screenutil`'s
+  `.w`/`.h` extensions or `responsive_framework`'s `ResponsiveScaledBox`,
+  Reflow takes a different approach: choose which widgets to show and how to
+  arrange them, while leaving text scaling to Flutter.
 
 |                                | Pixel scaling (`.w`/`.h`/`.sp`, AutoScale) | Reflow (this package) |
 | ------------------------------ | ------------------------------------------ | --------------------- |
@@ -176,16 +222,18 @@ Column(children: [widget1, ReflowGap.verticalSm, widget2])
 
 ### Adaptive scaffold
 
+Since 2.0, `ReflowDestination` and `ReflowNavItem` take widgets for `icon`
+and `selectedIcon`. Wrap existing `Icons.home` values in `Icon(Icons.home)`.
+
 ```dart
 ReflowAdaptiveScaffold(
   destinations: const [
-    ReflowDestination(icon: Icons.home, label: 'Home'),
-    ReflowDestination(icon: Icons.calendar_month, label: 'Schedule'),
+    ReflowDestination(icon: Icon(Icons.home), label: 'Home'),
+    ReflowDestination(icon: Icon(Icons.calendar_month), label: 'Schedule'),
   ],
   currentIndex: navigationShell.currentIndex,
   onDestinationSelected: navigationShell.goBranch,
   body: navigationShell,
-  floatingActionButton: const FloatingActionButton(...),
 )
 ```
 
@@ -194,6 +242,8 @@ ReflowAdaptiveScaffold(
 `secondaryBody` appears next to `body` on expanded+ windows and is hidden on
 compact/medium. When a foldable's vertical hinge splits the window, the panes
 sit on either side of the fold automatically.
+
+![Inbox list and selected conversation in the playground's foldable preview](screenshots/inbox.png)
 
 ```dart
 ReflowAdaptiveScaffold(
@@ -314,9 +364,9 @@ class AppShell extends StatelessWidget {
   Widget build(BuildContext context) {
     return ReflowAdaptiveScaffold(
       destinations: const [
-        ReflowDestination(icon: Icons.home_outlined, label: 'Home'),
-        ReflowDestination(icon: Icons.calendar_month_outlined, label: 'Schedule'),
-        ReflowDestination(icon: Icons.settings_outlined, label: 'Settings'),
+        ReflowDestination(icon: Icon(Icons.home_outlined), label: 'Home'),
+        ReflowDestination(icon: Icon(Icons.calendar_month_outlined), label: 'Schedule'),
+        ReflowDestination(icon: Icon(Icons.settings_outlined), label: 'Settings'),
       ],
       currentIndex: navigationShell.currentIndex,
       onDestinationSelected: (index) => navigationShell.goBranch(
@@ -353,13 +403,13 @@ ReflowAdaptiveScaffold.sectioned(
       title: 'MAIN',
       items: [
         ReflowNavItem.branch(
-          icon: Icons.dashboard_outlined,
+          icon: Icon(Icons.dashboard_outlined),
           label: 'Dashboard',
           branchIndex: 0,
           showInBottomBar: true,
         ),
         ReflowNavItem.branch(
-          icon: Icons.bar_chart_outlined,
+          icon: Icon(Icons.bar_chart_outlined),
           label: 'Reports',
           branchIndex: 1,
           showInBottomBar: true,
@@ -370,7 +420,7 @@ ReflowAdaptiveScaffold.sectioned(
       title: 'ACCOUNT',
       items: [
         ReflowNavItem.link(
-          icon: Icons.person_outline,
+          icon: const Icon(Icons.person_outline),
           label: 'Profile',
           // Highlight the link when its page is the current location.
           selected: GoRouterState.of(context).uri.path == '/settings/profile',
@@ -395,8 +445,8 @@ Notes:
 
 ### Adaptive list–detail (route on phones, pane on desktop)
 
-The canonical adaptive pattern: selecting an item **pushes a route** on
-compact windows but **fills the secondary pane** on expanded+ windows.
+In this master-detail layout, selecting an item **pushes a route** on
+compact and medium windows but **fills the secondary pane** on expanded+ windows.
 Keep the selection in state; branch in the tap handler.
 
 ```dart
@@ -556,6 +606,64 @@ if (fold != null) {
 }
 ```
 
+## Migrating from flutter_adaptive_scaffold
+
+The Flutter team [discontinued `flutter_adaptive_scaffold`](https://pub.dev/packages/flutter_adaptive_scaffold).
+Reflow is an alternative for adaptive navigation and split views, not a
+drop-in replacement. Keep the selected destination in your existing state
+or router and replace the shell first.
+
+| `AdaptiveScaffold` | `ReflowAdaptiveScaffold` |
+| --- | --- |
+| `destinations` | Convert each `NavigationDestination` to a `ReflowDestination`. The flat constructor requires at least two. |
+| `selectedIndex` | Set `currentIndex` to the zero-based index of the selected destination. |
+| `onSelectedIndexChange` | Pass the selection callback as `onDestinationSelected`. |
+| `smallBody`, `body`, `largeBody` | Pass a `ReflowResponsiveBuilder` as `body` and choose the widths at which each builder takes over. |
+| `secondaryBody` | Pass a widget, not a callback. Wrap a `WidgetBuilder` in `Builder` as shown below. |
+
+After [installing Reflow](#quick-start), use this adapter to reuse your page
+builders and Material destination icons and labels. It does not copy custom
+tooltips or disabled states.
+
+```dart
+import 'package:flutter/material.dart';
+import 'package:responsive_reflow/responsive_reflow.dart';
+
+Widget buildAdaptiveShell({
+  required List<NavigationDestination> destinations,
+  required int selectedIndex,
+  required ValueChanged<int> onSelectedIndexChange,
+  required WidgetBuilder smallBody,
+  required WidgetBuilder body,
+  WidgetBuilder? secondaryBody,
+}) {
+  return ReflowAdaptiveScaffold(
+    destinations: [
+      for (final item in destinations)
+        ReflowDestination(
+          icon: item.icon,
+          selectedIcon: item.selectedIcon,
+          label: item.label,
+        ),
+    ],
+    currentIndex: selectedIndex,
+    onDestinationSelected: onSelectedIndexChange,
+    body: ReflowResponsiveBuilder(compact: smallBody, medium: body),
+    secondaryBody: secondaryBody == null ? null : Builder(builder: secondaryBody),
+  );
+}
+```
+
+**Check the breakpoints before removing the old dependency.** This example
+uses a bottom bar below 600 logical pixels, a rail from 600, and a sidebar
+from 840. The medium body continues at larger widths. You can
+[configure the thresholds](#configurable-breakpoints), but there is no
+direct equivalent of `useDrawer`.
+
+The detail pane appears only at 840 and above by default. On narrower
+windows, [open the detail as a route](#adaptive-listdetail-route-on-phones-pane-on-desktop).
+For an existing `go_router` app, see the [runnable shell](example/lib/go_router_app/main.dart).
+
 ## Migrating from flutter_screenutil
 
 There is no 1:1 mapping — and that's the point. Replace *scaled dimensions*
@@ -603,4 +711,4 @@ token, a max-width wrapper, or a breakpoint branch.
 
 ## License
 
-MIT — see [LICENSE](https://github.com/Sreeraj9764/responsive_reflow/blob/main/LICENSE).
+BSD 3-Clause — see [LICENSE](https://github.com/Sreeraj9764/responsive_reflow/blob/main/LICENSE).

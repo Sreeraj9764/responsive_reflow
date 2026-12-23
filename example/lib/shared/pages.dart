@@ -17,6 +17,11 @@ class DashboardPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final reflow = context.reflow;
+    final textScale = MediaQuery.textScalerOf(context).scale(16) / 16;
+    // Give larger text more room instead of shrinking the labels to fit.
+    final columns = textScale > 1
+        ? const ReflowResponsiveValue(compact: 1, expanded: 2, large: 3)
+        : const ReflowResponsiveValue(compact: 1, medium: 2, expanded: 3);
     return ReflowPageContent(
       maxWidth: 1200,
       child: Column(
@@ -24,13 +29,12 @@ class DashboardPage extends StatelessWidget {
         children: [
           Text('Overview', style: Theme.of(context).textTheme.titleLarge),
           ReflowGap.verticalLg,
-          // Stat cards: explicit columns per breakpoint (1 → 2 → 3).
           ReflowResponsiveGrid(
-            columns: const ReflowResponsiveValue(
-              compact: 1,
-              medium: 2,
-              expanded: 3,
-            ),
+            columns: columns,
+            childAspectRatio: (columns.resolve(context) == 1 ? 3.5 : 1.65) /
+                (textScale > 1 ? textScale : 1),
+            mainAxisSpacing: ReflowSpacing.sm,
+            crossAxisSpacing: ReflowSpacing.sm,
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
             children: [
@@ -59,18 +63,25 @@ class _StatCard extends StatelessWidget {
     final theme = Theme.of(context);
     return Card(
       child: Padding(
-        padding: ReflowEdgeInsets.allLg,
+        padding: const EdgeInsets.all(12),
         child: Row(
           children: [
-            Icon(stat.icon, color: theme.colorScheme.primary),
-            ReflowGap.horizontalLg,
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(stat.value, style: theme.textTheme.titleMedium),
-                Text(stat.label, style: theme.textTheme.bodySmall),
-              ],
+            CircleAvatar(
+              radius: 18,
+              backgroundColor: theme.colorScheme.primaryContainer,
+              foregroundColor: theme.colorScheme.onPrimaryContainer,
+              child: Icon(stat.icon, size: 20),
+            ),
+            ReflowGap.horizontalSm,
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(stat.value, style: theme.textTheme.titleMedium),
+                  Text(stat.label, style: theme.textTheme.bodySmall),
+                ],
+              ),
             ),
           ],
         ),
@@ -87,6 +98,7 @@ class _WindowInfoCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
+      color: Theme.of(context).colorScheme.secondaryContainer,
       child: Padding(
         padding: ReflowEdgeInsets.allLg,
         child: Column(
@@ -94,12 +106,18 @@ class _WindowInfoCard extends StatelessWidget {
           children: [
             Text('Window info', style: Theme.of(context).textTheme.titleMedium),
             ReflowGap.verticalSm,
-            Text('Breakpoint: ${reflow.breakpoint.name}'),
-            Text('Width: ${reflow.width.toStringAsFixed(0)}px'),
-            Text('M3 margin: ${reflow.margin}px'),
-            Text('Desktop-like: ${reflow.isDesktopLayout}'),
-            Text('Input mode: ${reflow.inputMode.name}'),
-            Text('Vertical fold: ${reflow.hasVerticalFold}'),
+            Wrap(
+              spacing: ReflowSpacing.xl,
+              runSpacing: ReflowSpacing.sm,
+              children: [
+                Text('Breakpoint: ${reflow.breakpoint.name}'),
+                Text('Width: ${reflow.width.toStringAsFixed(0)}px'),
+                Text('M3 margin: ${reflow.margin}px'),
+                Text('Desktop-like: ${reflow.isDesktopLayout}'),
+                Text('Input mode: ${reflow.inputMode.name}'),
+                Text('Vertical fold: ${reflow.hasVerticalFold}'),
+              ],
+            ),
           ],
         ),
       ),
