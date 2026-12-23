@@ -13,9 +13,11 @@ to a navigation rail or sidebar, adds grid columns, and shows list and detail
 panes side by side. It uses Material 3 breakpoints by default, works with any
 router, and needs no runtime dependencies beyond Flutter.
 
+**[Try the live playground](https://sreeraj9764.github.io/responsive_reflow/)** ·
+[Run it locally](example/README.md#playground)
+
 ![The same Flutter dashboard at phone, tablet and desktop widths, with one, two and three columns](screenshots/reflow.gif)
 
-**[Run the playground](example/README.md#playground)** ·
 [Migrate from flutter_adaptive_scaffold](#migrating-from-flutter_adaptive_scaffold) ·
 [go_router example](example/lib/go_router_app/main.dart) ·
 [auto_route example](example/lib/auto_route_app/main.dart) ·
